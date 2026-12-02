@@ -3,9 +3,13 @@
 // No API route creates or deletes seed data; only this script does.
 import mongoose from 'mongoose';
 import connectDB from '../src/db/connect.js';
+import User from '../src/models/User.js';
 import Watchlist from '../src/models/Watchlist.js';
 import WatchlistEntry from '../src/models/WatchlistEntry.js';
 import { SAMPLE_USER_ID } from '../src/lib/constants.js';
+
+const SAMPLE_USER_EMAIL = 'demo@yumi.com';
+const SAMPLE_USER_PASSWORD = 'DemoPassword123';
 
 const CDN = 'https://cdn.myanimelist.net/images/anime/';
 
@@ -61,32 +65,84 @@ const sampleEntries = [
 async function seed() {
     await connectDB();
 
-    // Start from empty collections, so running the script twice doesn't duplicate anything.
-    // Entries go first because they point at watchlists.
-    const deletedEntries = await WatchlistEntry.deleteMany({});
-    const deletedWatchlists = await Watchlist.deleteMany({});
+    // Find the sample user or create a new one.
+    let sampleUser = await User.findOne({
+        email: SAMPLE_USER_EMAIL
+    });
 
-    // insertMany() checks the schema rules, so a typo in the data above fails loudly.
-    const watchlists = await Watchlist.insertMany(
-        sampleWatchlists.map(({ name, description }) => ({ userId: SAMPLE_USER_ID, name, description }))
+    if (!sampleUser) {
+        sampleUser = await User.create({
+            email: SAMPLE_USER_EMAIL,
+            password: SAMPLE_USER_PASSWORD
+        });
+
+        console.log('Created sample user:', SAMPLE_USER_EMAIL);
+    } else {
+        console.log('Sample user already exists:', SAMPLE_USER_EMAIL);
+    }
+
+    const sampleUserId = sampleUser._id.toString();
+
+    // Migrate existing M4 watchlists to the sample user's ID.
+    const migration = await Watchlist.updateMany(
+        { userId: SAMPLE_USER_ID },
+        { $set: { userId: sampleUserId } }
     );
 
-    // Look up each new watchlist's _id by its key, to fill in each entry's watchlistId reference.
-    const idByKey = Object.fromEntries(sampleWatchlists.map((list, i) => [list.key, watchlists[i]._id]));
-    const entries = await WatchlistEntry.insertMany(
-        sampleEntries.map(({ list, ...entry }) => ({ ...entry, watchlistId: idByKey[list] }))
-    );
+    if (migration.modifiedCount > 0) {
+        console.log(
+            `Migrated ${migration.modifiedCount} existing watchlists`
+        );
+    }
 
-    console.log(`Removed ${deletedWatchlists.deletedCount} watchlists and ${deletedEntries.deletedCount} entries`);
-    console.log(`Inserted ${watchlists.length} watchlists and ${entries.length} entries`);
+    // Check whether the sample user already has watchlists.
+    const existingWatchlists = await Watchlist.find({
+        userId: sampleUserId
+    });
+
+    // Only insert sample data if no watchlists exist.
+    if (existingWatchlists.length === 0) {
+
+        const watchlists = await Watchlist.insertMany(
+            sampleWatchlists.map(({ name, description }) => ({
+                userId: sampleUserId,
+                name,
+                description
+            }))
+        );
+
+        // Connect each anime entry to its watchlist.
+        const idByKey = Object.fromEntries(
+            sampleWatchlists.map((list, i) => [
+                list.key,
+                watchlists[i]._id
+            ])
+        );
+
+        const entries = await WatchlistEntry.insertMany(
+            sampleEntries.map(({ list, ...entry }) => ({
+                ...entry,
+                watchlistId: idByKey[list]
+            }))
+        );
+
+        console.log(
+            `Inserted ${watchlists.length} watchlists and ${entries.length} entries`
+        );
+
+    } else {
+        console.log(
+            `Sample data already exists: ${existingWatchlists.length} watchlists`
+        );
+        console.log('Existing watchlists and entries were preserved.');
+    }
 }
 
 try {
     await seed();
 } catch (error) {
-    console.error('Seed failed: ' + error.message);
+    console.error('Seed failed:', error.message);
     process.exitCode = 1;
 } finally {
-    // Close the connection, or the script never ends.
     await mongoose.disconnect();
 }
