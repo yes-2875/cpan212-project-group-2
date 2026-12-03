@@ -1,6 +1,8 @@
 import session from "express-session";
 import MongoStore from "connect-mongo";
 
+const SESSION_COOKIE_NAME = "connect.sid";
+
 const createSessionMiddleware = () => {
     if (!process.env.SESSION_SECRET) {
         throw new Error("SESSION_SECRET is missing from the .env file");
@@ -11,6 +13,7 @@ const createSessionMiddleware = () => {
     }
 
     return session({
+        name: SESSION_COOKIE_NAME,
         secret: process.env.SESSION_SECRET,
         resave: false,
         saveUninitialized: false,
