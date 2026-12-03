@@ -7,6 +7,7 @@ import User from '../src/models/User.js';
 import Watchlist from '../src/models/Watchlist.js';
 import WatchlistEntry from '../src/models/WatchlistEntry.js';
 import { SAMPLE_USER_ID } from '../src/lib/constants.js';
+import bcrypt from 'bcryptjs';
 
 const SAMPLE_USER_EMAIL = 'demo@yumi.com';
 const SAMPLE_USER_PASSWORD = 'DemoPassword123';
@@ -65,21 +66,28 @@ const sampleEntries = [
 async function seed() {
     await connectDB();
 
-    // Find the sample user or create a new one.
-    let sampleUser = await User.findOne({
+    // Find the sample user or create/update it with the new password hash.
+    const passwordHash = await bcrypt.hash(SAMPLE_USER_PASSWORD, 12);
+
+    await User.collection.updateOne(
+        { email: SAMPLE_USER_EMAIL },
+        {
+            $set: {
+                email: SAMPLE_USER_EMAIL,
+                passwordHash
+            },
+            $unset: {
+                password: ""
+            }
+        },
+        { upsert: true }
+    );
+
+    const sampleUser = await User.findOne({
         email: SAMPLE_USER_EMAIL
     });
 
-    if (!sampleUser) {
-        sampleUser = await User.create({
-            email: SAMPLE_USER_EMAIL,
-            password: SAMPLE_USER_PASSWORD
-        });
-
-        console.log('Created sample user:', SAMPLE_USER_EMAIL);
-    } else {
-        console.log('Sample user already exists:', SAMPLE_USER_EMAIL);
-    }
+    console.log('Sample user ready:', SAMPLE_USER_EMAIL);
 
     const sampleUserId = sampleUser._id.toString();
 
