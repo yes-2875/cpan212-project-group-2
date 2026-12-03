@@ -1,36 +1,19 @@
 import express from "express";
 
-import { register, login, logout, getMe } from "../controllers/auth.controller.js";
-
-import { rateLimit } from "express-rate-limit";
-
-const registerLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: 5,
-    standardHeaders: true,
-    legacyHeaders: false,
-    message: {
-        message: "Too many registration attempts. Please try again later."
-    }
-});
-
-const loginLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: 5,
-    standardHeaders: true,
-    legacyHeaders: false,
-    message: {
-        message: "Too many login attempts. Please try again later."
-    }
-});
+import {
+    register,
+    login,
+    logout,
+    getMe
+} from "../controllers/auth.controller.js";
 
 const router = express.Router();
 
 // Register a new account
-router.post("/register", registerLimiter, register);
+router.post("/register", register);
 
 // Log in
-router.post("/login", loginLimiter, login);
+router.post("/login", login);
 
 // Log out
 router.post("/logout", logout);
