@@ -1,11 +1,12 @@
 import User from "../models/User.js";
+import bcrypt from "bcryptjs";
 
 // Register a new user
 export const register = async (req, res, next) => {
     try {
-        const { email, password } = req.body;
+        const { email, password } = req.body || {};
 
-        if (!email || !password) {
+        if (typeof email !== "string" || typeof password !== "string") {
             return res.status(400).json({
                 message: "Email and password are required"
             });
@@ -13,17 +14,23 @@ export const register = async (req, res, next) => {
 
         const normalizedEmail = email.trim().toLowerCase();
 
-        const existingUser = await User.findOne({ email: normalizedEmail });
-
-        if (existingUser) {
-            return res.status(409).json({
-                message: "Email is already registered"
+        if (!normalizedEmail || password.length < 8) {
+            return res.status(400).json({
+                message: "Email is required and password must be at least 8 characters"
             });
         }
 
+        if (Buffer.byteLength(password, "utf8") > 72) {
+            return res.status(400).json({
+                message: "Password must not exceed 72 bytes"
+            });
+        }
+
+        const passwordHash = await bcrypt.hash(password, 12);
+
         const user = await User.create({
             email: normalizedEmail,
-            password
+            passwordHash
         });
 
         // Start a new session after registration
@@ -37,7 +44,7 @@ export const register = async (req, res, next) => {
 
                 res.status(201).json({
                     message: "Registration successful",
-                    user
+                    data: user
                 });
             });
         });
@@ -55,9 +62,9 @@ export const register = async (req, res, next) => {
 // Log in an existing user
 export const login = async (req, res, next) => {
     try {
-        const { email, password } = req.body;
+        const { email, password } = req.body || {};
 
-        if (!email || !password) {
+        if (typeof email !== "string" || typeof password !== "string") {
             return res.status(400).json({
                 message: "Email and password are required"
             });
@@ -65,9 +72,9 @@ export const login = async (req, res, next) => {
 
         const user = await User.findOne({
             email: email.trim().toLowerCase()
-        }).select("+password");
+        }).select("+passwordHash");
 
-        if (!user || !(await user.comparePassword(password))) {
+        if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
             return res.status(401).json({
                 message: "Invalid email or password"
             });
@@ -84,7 +91,7 @@ export const login = async (req, res, next) => {
 
                 res.status(200).json({
                     message: "Login successful",
-                    user
+                    data: user
                 });
             });
         });
@@ -123,7 +130,9 @@ export const getMe = async (req, res, next) => {
             });
         }
 
-        res.status(200).json({ user });
+        res.status(200).json({
+            data: user
+        });
     } catch (error) {
         next(error);
     }
