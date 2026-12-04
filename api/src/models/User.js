@@ -19,14 +19,14 @@ const userSchema = new mongoose.Schema({
     },
     passwordHash: {
         type: String,
-        required: [true, "Password hash is required"],
-        select: false
+        required: true,
     }
 }, {
-    timestamps: true,
+    timestamps: {createdAt: true, updatedAt: false},
     toJSON: {
         transform: function (doc, ret) {
             delete ret.passwordHash;
+            delete ret._id;
             delete ret.__v;
             return ret;
         }
