@@ -1,6 +1,7 @@
 import User from "../models/User.js";
 import { HttpError } from "../lib/httpError.js";
 import { SESSION_COOKIE_NAME } from "../session.js";
+import { startUserSession, endUserSession } from "../lib/session.js";
 import bcrypt from "bcryptjs";
 
 const BCRYPT_COST = 12;
@@ -40,62 +41,40 @@ export const register = async (req, res) => {
     }
 
     // Start a new session after registration
-    req.session.regenerate((error) => {
-        if (error) return next(error);
-
-        req.session.userId = user._id.toString();
-
-        req.session.save((error) => {
-            if (error) return next(error);
-
-            res.status(201).json({
-                message: "Registration successful",
-                data: user
-            });
-        });
-    });
+    await startUserSession(req, user);
+    res.status(201).json({data: user});
 };
 
 // Log in an existing user
 export const login = async (req, res) => {
+    
+    if (!req.body) {
+        throw new HttpError(400, "Validation failed", { body: "Send a valid JSON object" });
+    }
+    
     const { email, password } = req.body;
     if (typeof email !== "string" || typeof password !== "string") {
         throw new HttpError(401, "Invalid email or password");
     }
     
-    const user = await User.findOne({
-        email: email.trim().toLowerCase()
-    }).select("+passwordHash");
+    const user = await User.findOne({ email: email.trim().toLowerCase() });
 
     if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
         throw new HttpError(401, "Invalid email or password");
     }
 
     // Regenerate the session after successful login
-    req.session.regenerate((error) => {
-        if (error) return next(error);
-
-        req.session.userId = user._id.toString();
-
-        req.session.save((error) => {
-            if (error) return next(error);
-
-            res.status(200).json({
-                message: "Login successful",
-                data: user
-            });
-        });
-    });
+    await startUserSession(req, user);
+    res.status(201).json({ data: user });
 };
 
 // Log out the current user
-export const logout = (req, res) => {
-    req.session.destroy((error) => {
-        if (error) return next(error);
-        
-        res.clearCookie(SESSION_COOKIE_NAME);
-        res.status(204).end();
-    });
+export const logout = async (req, res) => {
+    await endUserSession(req);
+    
+    // Tell the browser the cookie should also be deleted
+    res.clearCookie(SESSION_COOKIE_NAME);
+    res.status(204).end();
 };
 
 // Get the currently logged-in user
