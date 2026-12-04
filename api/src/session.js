@@ -3,35 +3,36 @@ import MongoStore from "connect-mongo";
 
 export const SESSION_COOKIE_NAME = "connect.sid";
 
-const SEVEN_DAYS = 7 * 24 * 60 * 60;
+const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
 
-const createSessionMiddleware = () => {
-    if (!process.env.SESSION_SECRET) {
-        throw new Error("SESSION_SECRET is missing from the .env file");
-    }
+const secret = process.env.SESSION_SECRET;
+const mongoUrl = process.env.MONGODB_URI;
 
-    if (!process.env.MONGODB_URI) {
-        throw new Error("MONGODB_URI is missing from the .env file");
-    }
+if (!secret) {
+    console.error("SESSION_SECRET is missing from the .env file");
+    process.exit(1);
+}
 
-    return session({
-        name: SESSION_COOKIE_NAME,
-        secret: process.env.SESSION_SECRET,
-        resave: false,
-        saveUninitialized: false,
+if (!mongoUrl) {
+    console.error("MONGODB_URI is missing from the .env file");
+    process.exit(1);
+}
 
-        store: MongoStore.create({
-            mongoUrl: process.env.MONGODB_URI,
-            collectionName: "sessions",
-        }),
+const store = MongoStore.create({ mongoUrl: mongoUrl, collectionName: 'sessions' });
 
-        cookie: {
-            httpOnly: true,
-            sameSite: "lax",
-            secure: process.env.NODE_ENV === "production",
-            maxAge: SEVEN_DAYS * 1000,
-        }
-    });
+const cookieSettings = {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: SEVEN_DAYS,
 };
 
-export default createSessionMiddleware;
+export const sessionMiddleware = session({
+    name: SESSION_COOKIE_NAME,
+    secret,
+    store,
+    resave: false,
+    
+    saveUninitialized: false,
+    cookie: cookieSettings
+});

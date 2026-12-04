@@ -9,7 +9,7 @@ import authRouter from "./routes/auth.routes.js";
 import errorHandler from "./middleware/errorHandler.js";
 import requestLogger from "./middleware/requestLogger.js";
 import connectDB from "./db/connect.js";
-import createSessionMiddleware from "./session.js";
+import { sessionMiddleware } from "./session.js";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -24,7 +24,7 @@ const startServer = async () => {
   await connectDB();
 
   // Session middleware
-  app.use(createSessionMiddleware());
+  app.use(sessionMiddleware);
 
   // Authentication routes
   app.use("/api/auth", authRouter);
