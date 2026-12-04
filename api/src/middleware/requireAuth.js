@@ -1,6 +1,8 @@
 import User from "../models/User.js";
 import { HttpError } from "../lib/httpError.js";
 
+// This validation middleware should precede a route that requires a logged-in user.
+// 401 for no session otherwise the user goes in req.user for the route's controller.
 const requireAuth = async (req, res, next) => {
     const userId = req.session.userId;
     if (!userId) {
