@@ -9,10 +9,9 @@ import WatchlistEntry from '../src/models/WatchlistEntry.js';
 import { SAMPLE_USER_ID } from '../src/lib/constants.js';
 import bcrypt from 'bcryptjs';
 
-const SAMPLE_USER_EMAIL = 'demo@yumi.com';
-const SAMPLE_USER_PASSWORD = 'DemoPassword123';
-
 const CDN = 'https://cdn.myanimelist.net/images/anime/';
+
+const sampleUser = { name: 'Test User', email: 'demo@yumi.com', password: 'TestDemo1234' };
 
 const sampleWatchlists = [
     { key: 'favourites', name: 'My Favourite Anime', description: 'Anime I really enjoy' },
@@ -67,90 +66,41 @@ async function seed() {
     await connectDB();
 
     // Find the sample user or create/update it with the new password hash.
-    const passwordHash = await bcrypt.hash(SAMPLE_USER_PASSWORD, 12);
-
-    await User.collection.updateOne(
-        { email: SAMPLE_USER_EMAIL },
-        {
-            $set: {
-                email: SAMPLE_USER_EMAIL,
-                passwordHash
-            },
-            $unset: {
-                password: ""
-            }
-        },
-        { upsert: true }
-    );
-
-    const sampleUser = await User.findOne({
-        email: SAMPLE_USER_EMAIL
+    const passwordHash = await bcrypt.hash(sampleUser.password, 12);
+    
+    // Start from empty collections, so running the script twice doesn't duplicate anything.
+    // Entries go first because they point at watchlists.
+    const deletedEntries = await WatchlistEntry.deleteMany({});
+    const deletedWatchlists = await Watchlist.deleteMany({});
+    const deletedUsers = await User.deleteMany({});
+    
+    const insertedUser = await User.insertOne({
+        name: sampleUser.name,
+        email: sampleUser.email,
+        passwordHash
     });
 
-    console.log('Sample user ready:', SAMPLE_USER_EMAIL);
-
-    const sampleUserId = sampleUser._id.toString();
-
-    // Migrate existing M4 watchlists to the sample user's ID.
-    const migration = await Watchlist.updateMany(
-        { userId: SAMPLE_USER_ID },
-        { $set: { userId: sampleUserId } }
+    // insertMany() checks the schema rules, so a typo in the data above fails loudly.
+    const watchlists = await Watchlist.insertMany(
+        sampleWatchlists.map(({ name, description }) => ({ userId: insertedUser._id, name, description }))
     );
 
-    if (migration.modifiedCount > 0) {
-        console.log(
-            `Migrated ${migration.modifiedCount} existing watchlists`
-        );
-    }
+    // Look up each new watchlist's _id by its key, to fill in each entry's watchlistId reference.
+    const idByKey = Object.fromEntries(sampleWatchlists.map((list, i) => [list.key, watchlists[i]._id]));
+    const entries = await WatchlistEntry.insertMany(
+        sampleEntries.map(({ list, ...entry }) => ({ ...entry, watchlistId: idByKey[list] }))
+    );
 
-    // Check whether the sample user already has watchlists.
-    const existingWatchlists = await Watchlist.find({
-        userId: sampleUserId
-    });
-
-    // Only insert sample data if no watchlists exist.
-    if (existingWatchlists.length === 0) {
-
-        const watchlists = await Watchlist.insertMany(
-            sampleWatchlists.map(({ name, description }) => ({
-                userId: sampleUserId,
-                name,
-                description
-            }))
-        );
-
-        // Connect each anime entry to its watchlist.
-        const idByKey = Object.fromEntries(
-            sampleWatchlists.map((list, i) => [
-                list.key,
-                watchlists[i]._id
-            ])
-        );
-
-        const entries = await WatchlistEntry.insertMany(
-            sampleEntries.map(({ list, ...entry }) => ({
-                ...entry,
-                watchlistId: idByKey[list]
-            }))
-        );
-
-        console.log(
-            `Inserted ${watchlists.length} watchlists and ${entries.length} entries`
-        );
-
-    } else {
-        console.log(
-            `Sample data already exists: ${existingWatchlists.length} watchlists`
-        );
-        console.log('Existing watchlists and entries were preserved.');
-    }
+    console.log(`Removed ${deletedUsers.deletedCount} users, ${deletedWatchlists.deletedCount} watchlists and ${deletedEntries.deletedCount} entries`);
+    console.log(`Inserted 1 user, ${watchlists.length} watchlists and ${entries.length} entries`);
 }
 
 try {
     await seed();
 } catch (error) {
-    console.error('Seed failed:', error.message);
+    console.error('Seed failed: ' + error.message);
     process.exitCode = 1;
 } finally {
+    // Close the connection, or the script never ends.
     await mongoose.disconnect();
 }
