@@ -3,15 +3,19 @@ import mongoose from "mongoose";
 const userSchema = new mongoose.Schema({
     name: {
         type: String,
-        trim: true
+        required: [true, 'Name is required'],
+        trim: true,
+        minlength: [2, 'Name must be 2 to 100 characters'],
+        maxlength: [100, 'Name must be 2 to 100 characters'],
     },
     email: {
         type: String,
-        required: [true, "Email is required"],
+        required: [true, 'Email is required'],
         unique: true,
-        lowercase: true,
         trim: true,
-        maxlength: 254
+        lowercase: true,
+        maxlength: [254, 'Email must be 254 characters or fewer'],
+        match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Email must look like name@example.com'],
     },
     passwordHash: {
         type: String,

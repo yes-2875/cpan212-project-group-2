@@ -3,6 +3,8 @@ import MongoStore from "connect-mongo";
 
 const SESSION_COOKIE_NAME = "connect.sid";
 
+const SEVEN_DAYS = 7 * 24 * 60 * 60;
+
 const createSessionMiddleware = () => {
     if (!process.env.SESSION_SECRET) {
         throw new Error("SESSION_SECRET is missing from the .env file");
@@ -21,14 +23,13 @@ const createSessionMiddleware = () => {
         store: MongoStore.create({
             mongoUrl: process.env.MONGODB_URI,
             collectionName: "sessions",
-            ttl: 14 * 24 * 60 * 60
         }),
 
         cookie: {
             httpOnly: true,
             sameSite: "lax",
             secure: process.env.NODE_ENV === "production",
-            maxAge: 14 * 24 * 60 * 60 * 1000
+            maxAge: SEVEN_DAYS * 1000,
         }
     });
 };

@@ -1,4 +1,5 @@
 import express from "express";
+import requireAuth from "../middleware/requireAuth.js";
 
 import {
     register,
@@ -19,6 +20,6 @@ router.post("/login", login);
 router.post("/logout", logout);
 
 // Get the current user
-router.get("/me", getMe);
+router.get("/me", requireAuth, getMe);
 
 export default router;

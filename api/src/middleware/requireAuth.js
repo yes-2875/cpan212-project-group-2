@@ -2,12 +2,14 @@ import User from "../models/User.js";
 
 const requireAuth = async (req, res, next) => {
     try {
+        // Check if the user is logged in
         if (!req.session.userId) {
             return res.status(401).json({
                 message: "Authentication required"
             });
         }
 
+        // Find the user using the session ID
         const user = await User.findById(req.session.userId);
 
         if (!user) {
@@ -16,7 +18,7 @@ const requireAuth = async (req, res, next) => {
             });
         }
 
-        // Make the logged-in user available to the route
+        // Make the logged-in user available to other routes
         req.user = user;
 
         next();
