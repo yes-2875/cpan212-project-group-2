@@ -1,7 +1,7 @@
 import session from "express-session";
 import MongoStore from "connect-mongo";
 
-const SESSION_COOKIE_NAME = "connect.sid";
+export const SESSION_COOKIE_NAME = "connect.sid";
 
 const SEVEN_DAYS = 7 * 24 * 60 * 60;
 
