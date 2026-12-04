@@ -4,8 +4,9 @@ import mongoose from 'mongoose';
 // The text in each [ ] is the message the API sends back when that rule fails.
 const watchlistSchema = new mongoose.Schema({
     userId: {
-        type: String,
-        required: true
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: [true, 'User ID is required']
     },
     name: {
         type: String,

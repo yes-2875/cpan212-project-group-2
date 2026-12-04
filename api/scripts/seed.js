@@ -3,11 +3,15 @@
 // No API route creates or deletes seed data; only this script does.
 import mongoose from 'mongoose';
 import connectDB from '../src/db/connect.js';
+import User from '../src/models/User.js';
 import Watchlist from '../src/models/Watchlist.js';
 import WatchlistEntry from '../src/models/WatchlistEntry.js';
 import { SAMPLE_USER_ID } from '../src/lib/constants.js';
+import bcrypt from 'bcryptjs';
 
 const CDN = 'https://cdn.myanimelist.net/images/anime/';
+
+const sampleUser = { name: 'Test User', email: 'demo@yumi.com', password: 'TestDemo1234' };
 
 const sampleWatchlists = [
     { key: 'favourites', name: 'My Favourite Anime', description: 'Anime I really enjoy' },
@@ -61,14 +65,24 @@ const sampleEntries = [
 async function seed() {
     await connectDB();
 
+    // Find the sample user or create/update it with the new password hash.
+    const passwordHash = await bcrypt.hash(sampleUser.password, 12);
+    
     // Start from empty collections, so running the script twice doesn't duplicate anything.
     // Entries go first because they point at watchlists.
     const deletedEntries = await WatchlistEntry.deleteMany({});
     const deletedWatchlists = await Watchlist.deleteMany({});
+    const deletedUsers = await User.deleteMany({});
+    
+    const insertedUser = await User.insertOne({
+        name: sampleUser.name,
+        email: sampleUser.email,
+        passwordHash
+    });
 
     // insertMany() checks the schema rules, so a typo in the data above fails loudly.
     const watchlists = await Watchlist.insertMany(
-        sampleWatchlists.map(({ name, description }) => ({ userId: SAMPLE_USER_ID, name, description }))
+        sampleWatchlists.map(({ name, description }) => ({ userId: insertedUser._id, name, description }))
     );
 
     // Look up each new watchlist's _id by its key, to fill in each entry's watchlistId reference.
@@ -77,8 +91,8 @@ async function seed() {
         sampleEntries.map(({ list, ...entry }) => ({ ...entry, watchlistId: idByKey[list] }))
     );
 
-    console.log(`Removed ${deletedWatchlists.deletedCount} watchlists and ${deletedEntries.deletedCount} entries`);
-    console.log(`Inserted ${watchlists.length} watchlists and ${entries.length} entries`);
+    console.log(`Removed ${deletedUsers.deletedCount} users, ${deletedWatchlists.deletedCount} watchlists and ${deletedEntries.deletedCount} entries`);
+    console.log(`Inserted 1 user, ${watchlists.length} watchlists and ${entries.length} entries`);
 }
 
 try {
