@@ -1,30 +1,21 @@
 import User from "../models/User.js";
+import { HttpError } from "../lib/httpError.js";
 
 const requireAuth = async (req, res, next) => {
-    try {
-        // Check if the user is logged in
-        if (!req.session.userId) {
-            return res.status(401).json({
-                message: "Authentication required"
-            });
-        }
-
-        // Find the user using the session ID
-        const user = await User.findById(req.session.userId);
-
-        if (!user) {
-            return res.status(401).json({
-                message: "Authentication required"
-            });
-        }
-
-        // Make the logged-in user available to other routes
-        req.user = user;
-
-        next();
-    } catch (error) {
-        next(error);
+    const userId = req.session.userId;
+    if (!userId) {
+        throw new HttpError(401, 'Log in to do this');
     }
+
+    // The session only holds the id. If the account was deleted since, treat it as logged out.
+    const user = await User.findById(userId);
+    if (!user) {
+        throw new HttpError(401, 'Log in to do this');
+    }
+
+    req.user = user;
+    next();
 };
+
 
 export default requireAuth;
