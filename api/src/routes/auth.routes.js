@@ -1,5 +1,6 @@
 import express from "express";
 import requireAuth from "../middleware/requireAuth.js";
+import { loginLimiter } from "../middleware/rateLimiter.js";
 
 import {
     register,
@@ -11,10 +12,10 @@ import {
 const router = express.Router();
 
 // Register a new account
-router.post("/register", register);
+router.post("/register", loginLimiter, register);
 
 // Log in
-router.post("/login", login);
+router.post("/login", loginLimiter, login);
 
 // Log out
 router.post("/logout", logout);
