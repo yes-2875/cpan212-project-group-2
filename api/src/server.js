@@ -17,7 +17,8 @@ const PORT = process.env.PORT || 4000;
 // General middleware
 app.use(helmet());
 app.use(requestLogger);
-app.use(express.json());
+app.use(express.json({ limit: '10kb' }));
+app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 
 // Connect to MongoDB before starting the server
 const startServer = async () => {

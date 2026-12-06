@@ -7,6 +7,10 @@ export default function errorHandler(err, req, res, next) {
     if (res.headersSent) {
         return next(err);
     }
+    
+    if (err.type === 'entity.too.large') {
+        return res.status(413).json({ error: { message: 'Request body is too big (limit is 10kb)' } });
+    }
 
     // The Mongoose schema rejected the data. err.errors has one entry per field that broke a rule,
     // so the response lists every problem at once: { error: { message, details: { field: message } } }
