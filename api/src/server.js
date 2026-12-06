@@ -14,6 +14,11 @@ import { sessionMiddleware } from "./session.js";
 const app = express();
 const PORT = process.env.PORT || 4000;
 
+// The web frontend on port 3000 forwards every /api request to this API, and tells it the browser's
+// address in an X-Forwarded-For header. Trusting 1 proxy makes req.ip that browser's address,
+// so the login limit counts each person on their own instead of everyone together.
+app.set('trust proxy', 1);
+
 // General middleware
 app.use(helmet());
 app.use(requestLogger);
