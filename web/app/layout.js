@@ -5,6 +5,7 @@ import styles from './layout.module.css';
 import "./globals.css";
 import { NotificationProvider } from "./context/NotificationContext";
 import NotificationStatus from "./context/NotificationStatus";
+import { AuthProvider } from "@/components/AuthProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <NotificationProvider>
+          <AuthProvider>
           <header className={styles.header}>
             <Link className={styles.logo} href='/'>
               <Image src='/logo.svg' width={64} height={64} alt="Logo" />
@@ -44,6 +46,7 @@ export default function RootLayout({ children }) {
             <NotificationStatus />
             {children}
           </main>
+          </AuthProvider>
         </NotificationProvider>
       </body>
     </html>
