@@ -4,6 +4,7 @@
 - Mirza (@yes-2875)
 - Zlata (@ZlataSkotnyk)
 - Keziah (@cheetochiyo)
+- James (@jamesdelpilar)
 
 ## M3 + M4: Running the frontend and backend
 ### Video demonstration for M2 and M3:
