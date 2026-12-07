@@ -51,7 +51,6 @@ export default function RegisterForm({ next }) {
     }
   }
 
-  // TODO: Make style changes
   return (
     <>
       {message && (
@@ -69,14 +68,14 @@ export default function RegisterForm({ next }) {
         </div>
 
         <div className={styles.field}>
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">E-mail</label>
           <input id="email" name="email" type="email" autoComplete="email" />
           {errors.email && <p className={styles.error}>{errors.email}</p>}
         </div>
 
         <div className={styles.field}>
           <label htmlFor="password">
-            Password <span className={styles.hint}>(at least 8 characters)</span>
+            Password <span className={styles.hint}></span>
           </label>
           {/* new-password lets a password manager suggest a strong password. */}
           <input id="password" name="password" type="password" autoComplete="new-password" />
@@ -89,7 +88,7 @@ export default function RegisterForm({ next }) {
       </form>
 
       <p>
-        Already have an account? <Link href={'/login?next=' + encodeURIComponent(next)}>Log in</Link>
+        <Link href={'/login?next=' + encodeURIComponent(next)}>Log in</Link>
       </p>
     </>
   );
