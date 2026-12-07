@@ -46,7 +46,6 @@ export default function LoginForm({next}) {
     }
   }
 
-  // TODO make style
   return (
     <>
       {message && (
@@ -73,7 +72,7 @@ export default function LoginForm({next}) {
       </form>
 
       <p>
-        New here? <Link href={'/register?next=' + encodeURIComponent(next)}>Create an account</Link>
+        <Link href={'/register?next=' + encodeURIComponent(next)}>Create an account</Link>
       </p>
     </>
   );
