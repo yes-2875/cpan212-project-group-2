@@ -41,6 +41,8 @@ export default function RootLayout({ children }) {
               <Link href='/watchlists'>Your watchlists</Link>
               <Link href='/watchlists/new'>New watchlist</Link>
               <Link href='/search'>Search Anime</Link>
+            </nav>
+            <nav className={styles.nav}>
               <AuthNav />
             </nav>
           </header>

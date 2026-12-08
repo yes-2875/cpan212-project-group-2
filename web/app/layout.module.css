@@ -31,6 +31,10 @@
         background-color: var(--accent);
         color: var(--foreground);
     }
+    
+    > button {
+        font-size: 1em;
+    }
 }
 
 .logo {
