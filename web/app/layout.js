@@ -6,6 +6,7 @@ import "./globals.css";
 import { NotificationProvider } from "./context/NotificationContext";
 import NotificationStatus from "./context/NotificationStatus";
 import { AuthProvider } from "@/components/AuthProvider";
+import AuthNav from "@/components/AuthNav";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,6 +41,7 @@ export default function RootLayout({ children }) {
               <Link href='/watchlists'>Your watchlists</Link>
               <Link href='/watchlists/new'>New watchlist</Link>
               <Link href='/search'>Search Anime</Link>
+              <AuthNav />
             </nav>
           </header>
           <main className={styles.main}>
