@@ -127,11 +127,10 @@ Written in commits [8a92c0b](https://github.com/yes-2875/cpan212-project-group-2
 - 8: Rate limiting
 
 ### Keziah Corpuz (@cheetochiyo)
-**Completed items 6 (second half), 9, 10:**
-- 6: Frontend auth
-- 9: No secrets in the repo
+**Completed items 6 (second half), 10:**
+- 6: Frontend auth 
 - 10: curl tests, README, and CONTRIBUTIONS.md
 
 ### James Del Pilar (@jamesdelpilar)
 **Completed item 6 (first half):**
-- 6: Frontend auth
+- 6: Frontend auth (commits [9e0539e](https://github.com/yes-2875/cpan212-project-group-2/pull/19/changes/9e0539e4765cdc659f82ae7a85b166b9a3c86c87), [2bada17](https://github.com/yes-2875/cpan212-project-group-2/pull/19/changes/2bada17940f313c8eec038eb8b21854d7450c38c), [23846e9](https://github.com/yes-2875/cpan212-project-group-2/pull/19/changes/23846e90792f5f529a63489117f58256129ebb37), [f185daa](https://github.com/yes-2875/cpan212-project-group-2/pull/19/changes/f185daa6ca367a0126024bafb08baedb7a6b601d))
