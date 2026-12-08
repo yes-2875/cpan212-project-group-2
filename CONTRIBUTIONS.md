@@ -110,3 +110,28 @@ Written in commits [8a92c0b](https://github.com/yes-2875/cpan212-project-group-2
 - 4: Validation errors (commits [5fa872e](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/5fa872eebf312cf28a8bcd8579658011d05ab3e2), [264065d](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/264065dc83ebcb748d7eca8c43dda2a5295f01ca))
 - 6: List page controls (commits [1ec4ae1](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/1ec4ae14e1fd8ee420c0cf8d55765cdf67250c8e), [7cef4c6](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/7cef4c605c5ba27da548086da6410a8a1557b749), [e400147](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/e400147dd7a5e567dbb7b3233319de09df37f631), [35dee55](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/35dee5585d97117827ab7ba884f4eb267a46063e), [dd7cea7](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/dd7cea79dc4695574ffa87aa58d9d6325a33f277))
 - 8: CONTRIBUTIONS.md (commits [88ef602](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/88ef60283df84eb5ee3852f577cd3688fb99387e), [8e07663](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/8e07663d92344de2b2bdcc2c13119384622e1251), [582257c](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/582257c92e114ac855e642e4bfc880c71988f694))
+
+## M5: Authentication and security
+
+### Zlata Skotnyk (@ZlataSkotnyk)
+**Completed items 1, 2, 3:**
+- 1: Users and passwords (commits [2bdcb99](https://github.com/yes-2875/cpan212-project-group-2/pull/18/changes/2bdcb99b46b5d8059622121bbbf457d0dcfbdc40), [3cc7a04](https://github.com/yes-2875/cpan212-project-group-2/pull/18/changes/3cc7a047f9b6fa97b128f6eda689fc9cd85ace39))
+- 2: Auth endpoints (commits [76c1d7c](https://github.com/yes-2875/cpan212-project-group-2/pull/18/changes/76c1d7ca684bbe7a3104f570eee94908bd6befd8), [a05f20a](https://github.com/yes-2875/cpan212-project-group-2/pull/18/changes/a05f20a25e8933f494c21afb0155f93ac8c4784a))
+- 3: Sessions (commits [969a5f0](https://github.com/yes-2875/cpan212-project-group-2/pull/18/changes/969a5f0ba0b40d204b016b4483db049bac85cc34), [f8ded7d](https://github.com/yes-2875/cpan212-project-group-2/pull/18/changes/f8ded7d3ccdcde9de3687a41b786192ab618b09d), [1e97db2](https://github.com/yes-2875/cpan212-project-group-2/pull/18/changes/1e97db2b9462fbcb32c20fc044e880aa9d5a6c0a))
+
+### Mirza Baig (@yes-2875)
+**Completed items 4, 5, 7, 8:**
+- 4: Protected API routes
+- 5: Ownership or roles
+- 7: helmet
+- 8: Rate limiting
+
+### Keziah Corpuz (@cheetochiyo)
+**Completed items 6 (second half), 9, 10:**
+- 6: Frontend auth
+- 9: No secrets in the repo
+- 10: curl tests, README, and CONTRIBUTIONS.md
+
+### James Del Pilar (@jamesdelpilar)
+**Completed item 6 (first half):**
+- 6: Frontend auth
