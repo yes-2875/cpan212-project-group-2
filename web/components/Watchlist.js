@@ -11,6 +11,7 @@ import {
   watchlistHref,
 } from "@/lib/list-options";
 import styles from './Watchlist.module.css';
+import OwnerOnly from "./OwnerOnly";
 
 // One watchlist and a page of its entries.
 // options comes from readEntryListOptions (lib/list-options.js), so every value is already safe:
@@ -108,7 +109,9 @@ export default async function Watchlist({ watchlist, options }) {
         label="Anime entry pages"
       />
 
-      <Link href={`/watchlists/${watchlist._id}/edit`} className='button'>Edit Watchlist</Link>
+      <OwnerOnly ownerId={watchlist.userId}>
+        <Link href={`/watchlists/${watchlist._id}/edit`} className='button'>Edit Watchlist</Link>
+      </OwnerOnly>
     </div>
   );
 }
