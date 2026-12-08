@@ -6,6 +6,7 @@ import {
     updateEntry,
     deleteEntry
 } from '../controllers/watchlistEntries.controller.js';
+import requireAuth from '../middleware/requireAuth.js';
 
 import { parseEntryListQuery } from '../middleware/entryListQuery.js';
 
@@ -16,9 +17,9 @@ router.get('/', parseEntryListQuery, getAllEntries);
 router.get('/:id', getEntryById);
 
 // Body validation happens in the Mongoose schema (models/), not in a middleware.
-router.post('/', createEntry);
-router.put('/:id', updateEntry);
+router.post('/', requireAuth, createEntry);
+router.put('/:id', requireAuth, updateEntry);
 
-router.delete('/:id', deleteEntry);
+router.delete('/:id', requireAuth, deleteEntry);
 
 export default router;
