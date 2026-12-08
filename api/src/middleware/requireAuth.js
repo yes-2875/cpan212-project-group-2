@@ -1,4 +1,5 @@
 import User from "../models/User.js";
+import Watchlist from "../models/Watchlist.js";
 import { HttpError } from "../lib/httpError.js";
 
 // This validation middleware should precede a route that requires a logged-in user.
@@ -17,6 +18,20 @@ const requireAuth = async (req, res, next) => {
 
     req.user = user;
     next();
+};
+
+export const checkWatchlistCreator = (watchlist, user) => {
+    if (!watchlist.userId || !(watchlist.userId.equals(user._id))) {
+        throw new HttpError(403, 'Only the creator of this watchlist can do this');
+    }
+};
+
+export const checkWatchlistEntryCreator = async (entry, user) => {
+    
+    const watchlist = await Watchlist.findById(entry.watchlistId);
+    if (!watchlist.userId || !(watchlist.userId.equals(user._id))) {
+        throw new HttpError(403, 'Only the creator of this watchlist can do this');
+    }
 };
 
 
