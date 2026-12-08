@@ -4,6 +4,53 @@
 
 ### Curl commands for each endpoint
 ```shell
+curl -i -c jar.txt -X POST "http://localhost:4000/api/auth/login" \
+-H "Content-Type: application/json" \
+-d '{"email":"demo@yumi.com", "password":"TestDemo1234"}'
+```
+Expected status code: 201 Created
+```shell
+curl -i -b jar.txt "http://localhost:4000/api/auth/me"
+```
+Expected status code: 200 OK
+```shell
+curl -i -b jar.txt -X POST "http://localhost:4000/api/watchlists" \
+-H "Content-Type: application/json" \
+-d '{"name":"Curl test list", "description":"Made by the curl tests"}'
+```
+Expected status code: 201 Created
+```shell
+curl -i -X POST "http://localhost:4000/api/watchlists" \
+-H "Content-Type: application/json" \
+-d '{"name":"Not signed in"}'
+```
+Expected status code: 401 Unauthorized
+```shell
+curl -i -c jar2.txt -X POST "http://localhost:4000/api/auth/register" \
+-H "Content-Type: application/json" \
+-d '{"name":"Second User", "email":"second@yumi.com", "password":"SecondUser123"}'
+```
+Expected status code: 201 Created
+```shell
+curl -i -b jar2.txt -X PUT \
+"http://localhost:4000/api/watchlists/6b184a1c4cc0878bf960aaf6" \
+-H "Content-Type: application/json" \
+-d '{"name":"Not yours"}'
+```
+Expected status code: 403 Forbidden
+```shell
+curl -i -b jar.txt -X DELETE \
+"http://localhost:4000/api/watchlists/6b184a1c4cc0878bf960aaf6"
+```
+Expected status code: 204 No Content
+```shell
+curl -i -b jar.txt -c jar.txt -X POST \
+"http://localhost:4000/api/auth/logout"
+
+curl -i -b jar.txt "http://localhost:4000/api/auth/me"
+```
+Expected status codes: 204 No Content, 401 Unauthorized
+```shell
 curl -i "http://localhost:4000/api/anime/search?q=bleach"
 ```
 Expected status code: 200 OK
@@ -12,23 +59,23 @@ curl -i "http://localhost:4000/api/watchlist-entries/"
 ```
 Expected status code: 200 OK
 ```shell
-curl -i "http://localhost:4000/api/watchlist-entries/1"
+curl -i "http://localhost:4000/api/watchlist-entries/6b184a1c4cc0878bf960aaf5"
 ```
 Expected status code: 200 OK
 ```shell
-curl -i -X POST "http://localhost:4000/api/watchlist-entries/" \
+curl -i -b jar.txt -X POST "http://localhost:4000/api/watchlist-entries/" \
 -H "Content-Type: application/json" \
--d '{"watchlistId":"2","malId":2,"title":"Naruto"}'
+-d '{"watchlistId":"6b184a1c4cc0878bf960aaf5","malId":2,"title":"Naruto"}'
 ```
 Expected status code: 201 Created
 ```shell
-curl -i -X PUT "http://localhost:4000/api/watchlist-entries/2" \
+curl -i -X PUT "http://localhost:4000/api/watchlist-entries/6b184a1c4cc0878bf960aaf5" \
 -H "Content-Type: application/json" \
--d '{"watchlistId":"2","malId":2, "title": "Naruto: Shippuden"}'
+-d '{"watchlistId":"6b184a1c4cc0878bf960aaf5","malId":2, "title": "Naruto: Shippuden"}'
 ```
 Expected status code: 200 OK
 ```shell
-curl -i -X DELETE "http://localhost:4000/api/watchlist-entries/2"
+curl -i -b jar.txt -X DELETE "http://localhost:4000/api/watchlist-entries/6b184a1c4cc0878bf960aaf5"
 ```
 Expected status code: 204 No Content
 ```shell
@@ -36,29 +83,29 @@ curl -i "http://localhost:4000/api/watchlists/"
 ```
 Expected status code: 200 OK
 ```shell
-curl -i "http://localhost:4000/api/watchlists/2"
+curl -i "http://localhost:4000/api/watchlists/6b184a1c4cc0878bf960aaf5"
 ```
 Expected status code: 200 OK
 ```shell
-curl -i -X POST "http://localhost:4000/api/watchlists/" \
+curl -i -b jar,txt -X POST "http://localhost:4000/api/watchlists/" \
 -H "Content-Type: application/json" \
 -d '{"name":"Completed"}'
 ```
 Expected status code: 201 Created
 ```shell
-curl -i -X PUT "http://localhost:4000/api/watchlists/1" \
+curl -i -X PUT "http://localhost:4000/api/watchlists/6b184a1c4cc0878bf960aaf5" \
 -H "Content-Type: application/json" \
 -d '{"name":"Finished"}'
 ```
 Expected status code: 200 OK
 ```shell
-curl -i -X DELETE "http://localhost:4000/api/watchlists/3"
+curl -i -X DELETE "http://localhost:4000/api/watchlists/6b184a1c4cc0878bf960aaf5"
 ```
 Expected status code: 204 No Content
 
 ### Curl command that fails validation
 ```shell
-curl -i -X POST "http://localhost:4000/api/watchlist-entries/" \
+curl -i -b jar.txt -X POST "http://localhost:4000/api/watchlist-entries/" \
 -H "Content-Type: application/json" \
 -d '{"malId":2}'
 ```
