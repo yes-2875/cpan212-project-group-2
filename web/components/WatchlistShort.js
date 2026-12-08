@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useNotification } from '@/app/context/NotificationContext';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import OwnerOnly from './OwnerOnly';
 
 export default function WatchlistShort({data, entryCount = 0}) {
   
@@ -47,7 +48,9 @@ export default function WatchlistShort({data, entryCount = 0}) {
         <p className='muted'>{entryCount} {entryCount === 1 ? 'entry' : 'entries'}</p>
         <p style={{textAlign: 'center'}}>Click to view more/edit</p>
       </Link>
-      <button className='delete' onClick={() => handleDelete(1)} onDoubleClick={() => handleDelete(2)}>{deleteText}</button>
+      <OwnerOnly ownerId={data.userId}>
+        <button className='delete' onClick={() => handleDelete(1)} onDoubleClick={() => handleDelete(2)}>{deleteText}</button>
+      </OwnerOnly>
     </div>
   );
 }

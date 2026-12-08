@@ -50,6 +50,9 @@ Frontend (web/):
 Backend (api/):
 - **Copy the example environment variables** using `cp .env.example .env`
 - Set `MONGODB_URI` to the MongoDB connection string retrieved earlier in the M4 database setup. Example: `MONGODB_URI=mongodb+srv://<db_user>:<db_password>@cluster0.abcde.mongodb.net/yumi?appName=Cluster0`
+- `SESSION_SECRET`: signs the login cookie; the API will not start without a session secret. Generate a random value for this using `node -e "console.log(crypto.randomBytes(32).toString('base64'))"`.
+- `NODE_ENV`: If set to `production`, login cookies will be accessible over HTTPS only, required for live deployments. Otherwise set to `development` if running on your own computer.
+
 
 ### 4. Start backend
 - Runs at http://localhost:4000

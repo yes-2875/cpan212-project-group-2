@@ -110,3 +110,33 @@ Written in commits [8a92c0b](https://github.com/yes-2875/cpan212-project-group-2
 - 4: Validation errors (commits [5fa872e](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/5fa872eebf312cf28a8bcd8579658011d05ab3e2), [264065d](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/264065dc83ebcb748d7eca8c43dda2a5295f01ca))
 - 6: List page controls (commits [1ec4ae1](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/1ec4ae14e1fd8ee420c0cf8d55765cdf67250c8e), [7cef4c6](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/7cef4c605c5ba27da548086da6410a8a1557b749), [e400147](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/e400147dd7a5e567dbb7b3233319de09df37f631), [35dee55](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/35dee5585d97117827ab7ba884f4eb267a46063e), [dd7cea7](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/dd7cea79dc4695574ffa87aa58d9d6325a33f277))
 - 8: CONTRIBUTIONS.md (commits [88ef602](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/88ef60283df84eb5ee3852f577cd3688fb99387e), [8e07663](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/8e07663d92344de2b2bdcc2c13119384622e1251), [582257c](https://github.com/yes-2875/cpan212-project-group-2/pull/16/changes/582257c92e114ac855e642e4bfc880c71988f694))
+
+## M5: Authentication and security
+
+### Zlata Skotnyk (@ZlataSkotnyk)
+**Completed items 1, 2, 3:**
+- 1: Users and passwords (commits [2bdcb99](https://github.com/yes-2875/cpan212-project-group-2/pull/18/changes/2bdcb99b46b5d8059622121bbbf457d0dcfbdc40), [3cc7a04](https://github.com/yes-2875/cpan212-project-group-2/pull/18/changes/3cc7a047f9b6fa97b128f6eda689fc9cd85ace39))
+- 2: Auth endpoints (commits [76c1d7c](https://github.com/yes-2875/cpan212-project-group-2/pull/18/changes/76c1d7ca684bbe7a3104f570eee94908bd6befd8), [a05f20a](https://github.com/yes-2875/cpan212-project-group-2/pull/18/changes/a05f20a25e8933f494c21afb0155f93ac8c4784a))
+- 3: Sessions (commits [969a5f0](https://github.com/yes-2875/cpan212-project-group-2/pull/18/changes/969a5f0ba0b40d204b016b4483db049bac85cc34), [f8ded7d](https://github.com/yes-2875/cpan212-project-group-2/pull/18/changes/f8ded7d3ccdcde9de3687a41b786192ab618b09d), [1e97db2](https://github.com/yes-2875/cpan212-project-group-2/pull/18/changes/1e97db2b9462fbcb32c20fc044e880aa9d5a6c0a))
+**Contributions were merged in pull request #18**
+
+### Mirza Baig (@yes-2875)
+**Completed items 4, 5, 8, 9:**
+- 4: Protected API routes (commit [a32bf41](https://github.com/yes-2875/cpan212-project-group-2/commit/a32bf416ac1b7d599d9d2038b3599ae277e221d8))
+- 5: Ownership or roles (commits [97995c6](https://github.com/yes-2875/cpan212-project-group-2/commit/97995c6f8b956bfc2d7c3b83cc12c6e93712f45f), [a28c1a3](https://github.com/yes-2875/cpan212-project-group-2/commit/a28c1a31f2dc197fe45db87ce055b5feeffd00c1), [54b885c](https://github.com/yes-2875/cpan212-project-group-2/commit/54b885cb8ac2c13f64266c37f94eb89f2b0dac53))
+- 8: Rate limiting of auth routes using `express-rate-limit`, 10kb request limit (commits [c8f60ef](https://github.com/yes-2875/cpan212-project-group-2/commit/c8f60ef32b3828d54a7aae2fc13f7d12eb593bff), [cb7c498](https://github.com/yes-2875/cpan212-project-group-2/commit/cb7c498ec1a253079b762ba79ab5e6f9aec0afcc), [bbf256c](https://github.com/yes-2875/cpan212-project-group-2/commit/bbf256c08c868f377f5f09f3b4632a093790ee37))
+- 9: No secrets in the repo
+
+**Assisted in items 1, 2, 3:** commits [26f1bff](https://github.com/yes-2875/cpan212-project-group-2/commit/26f1bff621a88998944cf9948717fd19434b231c), [24205ff](https://github.com/yes-2875/cpan212-project-group-2/commit/24205ff7e63b9bb1bf660d70921f4a37bc22cd27), [86af160](https://github.com/yes-2875/cpan212-project-group-2/commit/86af1604820240a2afc2fc1ec9a51a7aa9950f98), [d327890](https://github.com/yes-2875/cpan212-project-group-2/commit/d327890d202433520ee04e37cc8119eb8e1484ff), [f732cb5](https://github.com/yes-2875/cpan212-project-group-2/commit/f732cb55911f41fbc92e8caee2a30c03aa5fb806), [8dbe31f](https://github.com/yes-2875/cpan212-project-group-2/commit/8dbe31fed5b4094afb37116a75395a405f726ec3)
+
+### Keziah Corpuz (@cheetochiyo)
+**Completed items 6 (second half), 10:**
+- 6: Frontend auth (commits [3301b49](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/3301b49d28c04f40e8422031cabf222a884c920c), [0b21b23](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/0b21b23ce26adb9e783585618c2a17f605f5f2bf))
+- 10: curl tests, README, and CONTRIBUTIONS.md (commits [bacbfb2](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/bacbfb236edfe49d6bbd970bf9d8e235553f35fe), [9614c37](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/9614c376f58938867294b6e0c2cde3f5c70bd305), [dd645fd](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/dd645fd7300762bb9c2d4638cb50df40c4b2eb8d), [3a75b76](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/3a75b7686e0bf5a957722fb23e4f0646af25c35d))
+
+**Contributions were merged in pull request #20**
+
+### James Del Pilar (@jamesdelpilar)
+**Completed item 6 (first half):**
+- 6: Frontend auth (commits [9e0539e](https://github.com/yes-2875/cpan212-project-group-2/pull/19/changes/9e0539e4765cdc659f82ae7a85b166b9a3c86c87), [2bada17](https://github.com/yes-2875/cpan212-project-group-2/pull/19/changes/2bada17940f313c8eec038eb8b21854d7450c38c), [23846e9](https://github.com/yes-2875/cpan212-project-group-2/pull/19/changes/23846e90792f5f529a63489117f58256129ebb37), [f185daa](https://github.com/yes-2875/cpan212-project-group-2/pull/19/changes/f185daa6ca367a0126024bafb08baedb7a6b601d))
+**Contributions were merged in pull request #19**
