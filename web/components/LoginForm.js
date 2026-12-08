@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import styles from '@/app/watchlists/new/page.module.css';
+import styles from './LoginForm.module.css';
 
 export default function LoginForm({next}) {
   const [message, setMessage] = useState('');
@@ -11,7 +11,6 @@ export default function LoginForm({next}) {
   async function handleSubmit(event) {
     // Stop the browser from reloading the page. We send the data ourselves.
     event.preventDefault();
-
     setSending(true);
     setMessage('');
 
@@ -47,33 +46,23 @@ export default function LoginForm({next}) {
   }
 
   return (
-    <>
-      {message && (
-        <p className={styles.summary} role="alert">
-          {message}
-        </p>
-      )}
+    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      {message && <p className={styles.error}>{message}</p>}
+      <div className={styles.field}>
+        <label htmlFor="email">Email:</label>
+        <input id="email" name="email" type="email" autoComplete="email" required />
+      </div>
 
-      <form className={styles.form} onSubmit={handleSubmit}>
-        <div className={styles.field}>
-          <label htmlFor="email">Email</label>
-          <input id="email" name="email" type="email" autoComplete="email" required />
-        </div>
+      <div className={styles.field}>
+        <label htmlFor="password">Password:</label>
+        {/* current-password lets a password manager fill in the saved password. */}
+        <input id="password" name="password" type="password" autoComplete="current-password" required />
+      </div>
 
-        <div className={styles.field}>
-          <label htmlFor="password">Password</label>
-          {/* current-password lets a password manager fill in the saved password. */}
-          <input id="password" name="password" type="password" autoComplete="current-password" required />
-        </div>
-
-        <button className={styles.submit} type="submit" disabled={sending}>
-          Log in
-        </button>
-      </form>
-
-      <p>
-        <Link href={'/register?next=' + encodeURIComponent(next)}>Create an account</Link>
-      </p>
-    </>
+      <button className={styles.submit} type="submit" disabled={sending}>
+        Log in
+      </button>
+      <Link className={styles.register} href={'/register?next=' + encodeURIComponent(next)}>Don't have an account? Click to make one.</Link>
+    </form>
   );
 }

@@ -154,7 +154,7 @@ button, .button, input[type='submit'] {
   }
 }
 
-input[type='text'], textarea, input[type='number'], select {
+input[type='text'], textarea, input[type='number'], input[type='email'], input[type='password'], select {
   
   background-color: transparent;
   color: var(--foreground);

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import styles from '@/app/watchlists/new/page.module.css';
+import styles from './LoginForm.module.css';
 
 export default function RegisterForm({ next }) {
   const [errors, setErrors] = useState({});
@@ -52,44 +52,33 @@ export default function RegisterForm({ next }) {
   }
 
   return (
-    <>
-      {message && (
-        <p className={styles.summary} role="alert">
-          {message}
-        </p>
-      )}
-
+    <form className={styles.form} onSubmit={handleSubmit} noValidate>
       {/* noValidate turns off the browser's own checks, so you can see the API's validation errors. */}
-      <form className={styles.form} onSubmit={handleSubmit} noValidate>
-        <div className={styles.field}>
-          <label htmlFor="name">Name</label>
-          <input id="name" name="name" autoComplete="name" />
-          {errors.name && <p className={styles.error}>{errors.name}</p>}
-        </div>
+      <div className={styles.field}>
+        <label htmlFor="name">Name</label>
+        <input id="name" name="name" type='text' autoComplete="name" />
+        {errors.name && <p className={styles.error}>{errors.name}</p>}
+      </div>
 
-        <div className={styles.field}>
-          <label htmlFor="email">E-mail</label>
-          <input id="email" name="email" type="email" autoComplete="email" />
-          {errors.email && <p className={styles.error}>{errors.email}</p>}
-        </div>
+      <div className={styles.field}>
+        <label htmlFor="email">E-mail</label>
+        <input id="email" name="email" type="email" autoComplete="email" />
+        {errors.email && <p className={styles.error}>{errors.email}</p>}
+      </div>
 
-        <div className={styles.field}>
-          <label htmlFor="password">
-            Password <span className={styles.hint}></span>
-          </label>
-          {/* new-password lets a password manager suggest a strong password. */}
-          <input id="password" name="password" type="password" autoComplete="new-password" />
-          {errors.password && <p className={styles.error}>{errors.password}</p>}
-        </div>
+      <div className={styles.field}>
+        <label htmlFor="password">
+          Password <span className={styles.hint}></span>
+        </label>
+        {/* new-password lets a password manager suggest a strong password. */}
+        <input id="password" name="password" type="password" autoComplete="new-password" />
+        {errors.password && <p className={styles.error}>{errors.password}</p>}
+      </div>
 
-        <button className={styles.submit} type="submit" disabled={sending}>
-          Create account
-        </button>
-      </form>
-
-      <p>
-        <Link href={'/login?next=' + encodeURIComponent(next)}>Log in</Link>
-      </p>
-    </>
+      <button className={styles.submit} type="submit" disabled={sending}>
+        Create account
+      </button>
+      <Link className={styles.register} href={'/login?next=' + encodeURIComponent(next)}>Already have an account? Click to log in</Link>
+    </form>
   );
 }
