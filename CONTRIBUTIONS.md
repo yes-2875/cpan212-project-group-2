@@ -128,8 +128,8 @@ Written in commits [8a92c0b](https://github.com/yes-2875/cpan212-project-group-2
 
 ### Keziah Corpuz (@cheetochiyo)
 **Completed items 6 (second half), 10:**
-- 6: Frontend auth 
-- 10: curl tests, README, and CONTRIBUTIONS.md
+- 6: Frontend auth (commits [3301b49](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/3301b49d28c04f40e8422031cabf222a884c920c), [0b21b23](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/0b21b23ce26adb9e783585618c2a17f605f5f2bf))
+- 10: curl tests, README, and CONTRIBUTIONS.md (commits [bacbfb2](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/bacbfb236edfe49d6bbd970bf9d8e235553f35fe), [9614c37](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/9614c376f58938867294b6e0c2cde3f5c70bd305), [dd645fd](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/dd645fd7300762bb9c2d4638cb50df40c4b2eb8d), [3a75b76](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/3a75b7686e0bf5a957722fb23e4f0646af25c35d))
 
 ### James Del Pilar (@jamesdelpilar)
 **Completed item 6 (first half):**
