@@ -3,6 +3,7 @@ import { HttpError } from '../lib/httpError.js';
 import Watchlist from '../models/Watchlist.js';
 import WatchlistEntry, { ENTRY_FIELDS } from '../models/WatchlistEntry.js';
 import { pickFields } from '../lib/pickFields.js';
+import { checkWatchlistEntryCreator } from '../middleware/requireAuth.js';
 
 // GET /api/watchlist-entries?status=&watchlistId=&q=&sort=&page=&limit=
 // Get one page of anime entries, filtered and sorted.
@@ -118,6 +119,9 @@ export async function updateEntry(req, res) {
     }
 
     const entry = await WatchlistEntry.findById(id);
+    
+    // Make sure to throw a 403 if user is trying to update an entry that they didn't create
+    await checkWatchlistEntryCreator(entry, req.user);
 
     if (!entry) {
         throw new HttpError(404, 'Watchlist entry not found', { id });
@@ -148,11 +152,15 @@ export async function deleteEntry(req, res) {
         throw new HttpError(404, 'Watchlist entry not found', { id });
     }
 
-    const entry = await WatchlistEntry.findByIdAndDelete(id);
+    const entry = await WatchlistEntry.findById(id);
 
     if (!entry) {
         throw new HttpError(404, 'Watchlist entry not found', { id });
     }
+    
+    // Make sure to throw a 403 if user is trying to delete an entry that they didn't create
+    await checkWatchlistEntryCreator(entry, req.user);
+    await entry.deleteOne();
 
     res.status(204).end();
 }

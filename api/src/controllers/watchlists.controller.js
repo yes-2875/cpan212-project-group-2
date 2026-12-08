@@ -4,6 +4,7 @@ import { SAMPLE_USER_ID } from '../lib/constants.js';
 import Watchlist from '../models/Watchlist.js';
 import WatchlistEntry from '../models/WatchlistEntry.js';
 import { pickFields } from '../lib/pickFields.js';
+import { checkWatchlistCreator } from '../middleware/requireAuth.js';
 
 // Finds a watchlist or throws a 404.
 // A malformed id ("abc") and a well-formed id that doesn't exist both get the same 404.
@@ -76,7 +77,7 @@ export async function createWatchlist(req, res) {
   // create() runs the schema rules; a failure becomes a 400 in the error handler.
   const watchlist = await Watchlist.create({
     ...pickFields(req.body, WATCHLIST_FIELDS),
-    userId: SAMPLE_USER_ID
+    userId: req.user._id
   });
 
   res.location('/api/watchlists/' + watchlist._id);
@@ -96,6 +97,9 @@ export async function updateWatchlist(req, res) {
   }
 
   const watchlist = await findWatchlistOr404(req.params.id);
+  
+  // Make sure to throw a 403 if user is trying to update a watchlist that they didn't create
+  checkWatchlistCreator(watchlist, req.user);
 
   // set() + save() runs the schema rules on the changed document, and a bad value
   // comes back as a ValidationError with field details, the same as on create.
@@ -109,7 +113,10 @@ export async function updateWatchlist(req, res) {
 // Delete a watchlist and the entries inside it
 export async function deleteWatchlist(req, res) {
   const watchlist = await findWatchlistOr404(req.params.id);
-
+  
+  // Make sure to throw a 403 if user is trying to delete a watchlist that they didn't create
+  checkWatchlistCreator(watchlist, req.user);
+  
   // Remove the watchlist's entries first, so none are left pointing at a missing watchlist.
   await WatchlistEntry.deleteMany({ watchlistId: watchlist._id });
   await watchlist.deleteOne();
