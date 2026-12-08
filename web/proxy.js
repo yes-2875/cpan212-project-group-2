@@ -19,5 +19,8 @@ export function proxy(request) {
 export const config = {
   matcher: [
     '/watchlists/new',
-],
+    '/watchlists/[id]/edit',
+    '/watchlist-entries/new',
+    '/watchlist-entries/[id]/edit',
+  ],
 };

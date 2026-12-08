@@ -1,5 +1,5 @@
 import { rateLimit } from 'express-rate-limit';
-const TEN_MINUTES = 15 * 60 * 1000;
+const TEN_MINUTES = 10 * 60 * 1000;
 
 // Rate limiting for register and login routes.
 // Each IP address gets 5 failed tries every 10 minutes, counted for both routes together
