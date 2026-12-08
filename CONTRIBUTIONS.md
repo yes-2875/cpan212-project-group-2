@@ -134,6 +134,8 @@ Written in commits [8a92c0b](https://github.com/yes-2875/cpan212-project-group-2
 - 6: Frontend auth (commits [3301b49](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/3301b49d28c04f40e8422031cabf222a884c920c), [0b21b23](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/0b21b23ce26adb9e783585618c2a17f605f5f2bf))
 - 10: curl tests, README, and CONTRIBUTIONS.md (commits [bacbfb2](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/bacbfb236edfe49d6bbd970bf9d8e235553f35fe), [9614c37](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/9614c376f58938867294b6e0c2cde3f5c70bd305), [dd645fd](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/dd645fd7300762bb9c2d4638cb50df40c4b2eb8d), [3a75b76](https://github.com/yes-2875/cpan212-project-group-2/pull/20/changes/3a75b7686e0bf5a957722fb23e4f0646af25c35d))
 
+**Contributions were merged in pull request #20**
+
 ### James Del Pilar (@jamesdelpilar)
 **Completed item 6 (first half):**
 - 6: Frontend auth (commits [9e0539e](https://github.com/yes-2875/cpan212-project-group-2/pull/19/changes/9e0539e4765cdc659f82ae7a85b166b9a3c86c87), [2bada17](https://github.com/yes-2875/cpan212-project-group-2/pull/19/changes/2bada17940f313c8eec038eb8b21854d7450c38c), [23846e9](https://github.com/yes-2875/cpan212-project-group-2/pull/19/changes/23846e90792f5f529a63489117f58256129ebb37), [f185daa](https://github.com/yes-2875/cpan212-project-group-2/pull/19/changes/f185daa6ca367a0126024bafb08baedb7a6b601d))
