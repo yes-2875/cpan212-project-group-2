@@ -9,7 +9,7 @@ export default function AuthNav() {
     async function handleLogout() {
         await fetch('/api/auth/logout', {method: 'POST'});
         setUser(null);
-        window.location.assign('/watchlists')
+        window.location.assign('/');
     }
 
     if (user === undefined) {
@@ -27,8 +27,8 @@ export default function AuthNav() {
 
     return (
         <>
-            <span>{user.name}</span>
-            <button type="button" onClick={handleLogout}>Log out</button>
+            <p>Welcome {user.name}</p>
+            <button onClick={handleLogout}>Log out</button>
         </>
     )
 }
