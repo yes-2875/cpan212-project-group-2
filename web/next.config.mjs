@@ -1,3 +1,13 @@
+let API_ORIGIN = process.env.API_ORIGIN;
+if (!API_ORIGIN) {
+  
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error("API_ORIGIN is not set. On Vercel, add it under Settings > Environment Variables, then redeploy.");
+  } else {
+    API_ORIGIN = 'http://localhost:4000';
+  }
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /* config options here */
@@ -21,7 +31,7 @@ const nextConfig = {
     return [
       {
        source: '/api/:path*',
-       destination: `${process.env.API_ORIGIN ?? 'http://localhost:4000'}/api/:path*`,
+       destination: `${API_ORIGIN}/api/:path*`,
       },
     ];
   },
