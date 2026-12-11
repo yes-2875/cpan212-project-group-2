@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import express from "express";
 import helmet from "helmet";
 
@@ -31,7 +32,17 @@ const startServer = async () => {
 
   // Session middleware
   app.use(sessionMiddleware);
-
+  
+  // /api/health route
+  app.get('/api/health', (req, res) => {
+    if (mongoose.connection.readyState !== 1) {
+      res.status(503).json({ status: 'error', database: 'disconnected' });
+      return;
+    }
+    
+    res.status(200).json({ status: 'ok', database: 'connected' });
+  });
+  
   // Authentication routes
   app.use("/api/auth", authRouter);
 
