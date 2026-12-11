@@ -1,4 +1,4 @@
-let API_ORIGIN = process.env.API_ORIGIN;
+let API_ORIGIN = process.env.NEXT_PUBLIC_API_ORIGIN || process.env.API_ORIGIN;
 if (!API_ORIGIN) {
   
   if (process.env.NODE_ENV === 'production') {
