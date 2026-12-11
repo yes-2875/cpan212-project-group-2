@@ -27,55 +27,62 @@ app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 
 // Connect to MongoDB before starting the server
-const startServer = async () => {
-  await connectDB();
+await connectDB();
 
-  // Session middleware
-  app.use(sessionMiddleware);
+// Session middleware
+app.use(sessionMiddleware);
+
+// /api/health route
+app.get('/api/health', (req, res) => {
+  if (mongoose.connection.readyState !== 1) {
+    res.status(503).json({ status: 'error', database: 'disconnected' });
+    return;
+  }
   
-  // /api/health route
-  app.get('/api/health', (req, res) => {
-    if (mongoose.connection.readyState !== 1) {
-      res.status(503).json({ status: 'error', database: 'disconnected' });
-      return;
-    }
-    
-    res.status(200).json({ status: 'ok', database: 'connected' });
-  });
-  
-  // Authentication routes
-  app.use("/api/auth", authRouter);
+  res.status(200).json({ status: 'ok', database: 'connected' });
+});
 
-  // Watchlist routes
-  app.use("/api/watchlists", watchlistsRouter);
+// Authentication routes
+app.use("/api/auth", authRouter);
 
-  // Watchlist entry routes
-  app.use("/api/watchlist-entries", watchlistEntriesRouter);
+// Watchlist routes
+app.use("/api/watchlists", watchlistsRouter);
 
-  // External API searching route
-  app.use("/api/anime", externalRouter);
+// Watchlist entry routes
+app.use("/api/watchlist-entries", watchlistEntriesRouter);
 
-  // Handle unknown endpoints
-  app.use((req, res, next) => {
-    const error = new Error(
-      `${req.method} ${req.originalUrl}: Endpoint not found`
-    );
-    error.status = 404;
-    next(error);
-  });
+// External API searching route
+app.use("/api/anime", externalRouter);
 
-  // Error handler
-  app.use(errorHandler);
+// Handle unknown endpoints
+app.use((req, res, next) => {
+  const error = new Error(
+    `${req.method} ${req.originalUrl}: Endpoint not found`
+  );
+  error.status = 404;
+  next(error);
+});
 
-  const server = app.listen(PORT, (error) => {
-    if (error) {
-      throw error;
-    }
-    console.log(`Server running at http://localhost:${PORT}`);
+// Error handler
+app.use(errorHandler);
+
+const server = app.listen(PORT, (error) => {
+  if (error) {
+    throw error;
+  }
+  console.log(`Server running at http://localhost:${PORT}`);
+});
+
+// Graceful shutdown of server to prevent data loss
+const shutDown = () => {
+  console.log("Shutting down...");
+  server.close(async() => {
+    await mongoose.connection.close();
+    process.exit(0);
   });
 };
 
-startServer().catch((error) => {
-  console.error("Server startup failed:", error.message);
-  process.exit(1);
-});
+// Render closes the server with SIGTERM,
+// Ctrl + C on the terminal does so with SIGINT.
+process.on('SIGTERM', shutDown);
+process.on('SIGINT', shutDown);
