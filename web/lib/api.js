@@ -91,7 +91,7 @@ export const getWatchlistEntryById = async (id) => {
 
 // Returns an array of search results, or null if the search failed with a 404.
 export const searchAnime = async (q) => {
-  const response = await fetch(`${BASE_URL}/api/anime/search${makeQueryString({ q })}`, {
+  const response = await fetch(`/api/anime/search${makeQueryString({ q })}`, {
     cache: 'no-store',
   });
 
