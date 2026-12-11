@@ -1,5 +1,6 @@
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_ORIGIN || process.env.API_ORIGIN || 'http://localhost:4000';
+const BASE_URL = typeof window === 'undefined' ?
+((process.env.NEXT_PUBLIC_API_ORIGIN || process.env.API_ORIGIN) ?? 'http://localhost:4000') : '';
 
 // This file serves as a utility to fetch requests from the REST API that will be running alongside the frontend.
 
@@ -91,7 +92,7 @@ export const getWatchlistEntryById = async (id) => {
 
 // Returns an array of search results, or null if the search failed with a 404.
 export const searchAnime = async (q) => {
-  const response = await fetch(`/api/anime/search${makeQueryString({ q })}`, {
+  const response = await fetch(`${BASE_URL}/api/anime/search${makeQueryString({ q })}`, {
     cache: 'no-store',
   });
 
