@@ -1,5 +1,5 @@
 
-const BASE_URL = process.env.BASE_URL ?? 'http://localhost:3000';
+const BASE_URL = process.env.API_ORIGIN ?? 'http://localhost:3000';
 
 // This file serves as a utility to fetch requests from the REST API that will be running alongside the frontend.
 
