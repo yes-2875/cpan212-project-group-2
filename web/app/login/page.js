@@ -11,7 +11,7 @@ export default function LoginPage({ searchParams }) {
 
   return (
     <>
-      <h1>Create an account</h1>
+      <h1>Log in</h1>
       <Suspense fallback={<p>Loading...</p>}>
         <Content searchParams={searchParams} />
       </Suspense>
