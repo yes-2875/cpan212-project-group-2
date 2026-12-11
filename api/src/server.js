@@ -67,7 +67,10 @@ const startServer = async () => {
   // Error handler
   app.use(errorHandler);
 
-  app.listen(PORT, () => {
+  const server = app.listen(PORT, (error) => {
+    if (error) {
+      throw error;
+    }
     console.log(`Server running at http://localhost:${PORT}`);
   });
 };
