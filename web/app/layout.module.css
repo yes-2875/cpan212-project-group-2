@@ -79,7 +79,7 @@
     }
 }
 
-@media(width <= 600px) {
+@media(width <= 800px) {
     .main {
         padding: 1em 1em;
         
@@ -137,5 +137,22 @@
     .header {
         padding: 0.5em;
         flex-direction: column;
+    }
+}
+
+@media(width > 600px) and (width <= 1366px) {
+    .nav {
+        
+        > a {
+            font-size: 0.75em;
+        }
+        
+        > p {
+            font-size: 0.75em;
+        }
+        
+        > button {
+            font-size: 0.75em;
+        }
     }
 }

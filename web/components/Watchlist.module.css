@@ -61,15 +61,52 @@
 }
 
 
+@media(width <= 500px) {
+  .entryCards {
+    gap: 1em;
+  }
+}
 
-@media (max-width: 800px) {
+@media (width <= 800px) {
   .entryCards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  .watchlist {
+    h1 {
+      font-size: 2em;
+    }
+    
+    .description {
+      font-size: 1em;
+    }
+  }
+  
+  .listControls {
+    gap: 0.5em;
+    
+    label {
+      
+    }
+    
+    select {
+      min-height: none;
+      font-size: 1em;
+    }
+    
+    a.button, button.blue-button {
+      font-size: 1em;
+    }
+  }
+  
+  .controlField {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 
 @media (max-width: 520px) {
   .entryCards {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr))
   }
 }

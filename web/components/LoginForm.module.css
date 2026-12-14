@@ -60,3 +60,28 @@ a.register:hover {
 a.register:active {
   color: var(--foreground);
 }
+
+@media(width <= 600px) {
+  .field {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: end;
+    
+    label {
+      font-size: 1.5em;
+    }
+    
+  }
+  
+  .form button {
+    font-size: 1.5em;
+  }
+  
+  a.register {
+    font-size: 1.5em;
+  }
+  
+  p.error {
+    font-size: 1.2em;
+  }
+}

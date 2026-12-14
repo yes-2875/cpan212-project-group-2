@@ -200,7 +200,7 @@ option {
   }
 }
 
-@media (width <= 500px) {
+@media (width <= 800px) {
   button, .button, input[type='submit'],
   button.blue-button,
   input[type='text'], textarea, input[type='number'], input[type='email'], input[type='password'], select {
@@ -209,5 +209,9 @@ option {
   
   input[type='number'] {
     font-size: 0.5em;
+  }
+  
+  button.delete {
+    font-size: 1em;
   }
 }

@@ -27,3 +27,16 @@
     font-size: 2em;
   }
 }
+
+@media(width <= 600px) {
+  .watchlistShort {
+    
+    h2 {
+      font-size: 1.5em;
+    }
+    
+    p {
+      font-size: 1em;
+    }
+  }
+}
