@@ -30,13 +30,15 @@
 
 @media(width <= 600px) {
   .watchlistShort {
+    padding: 0.5em;
+    border-radius: 0.5em;
     
     h2 {
-      font-size: 1.5em;
+      font-size: 1.2em;
     }
     
     p {
-      font-size: 1em;
+      font-size: 0.8em;
     }
   }
 }

@@ -90,7 +90,8 @@ export async function createEntry(req, res) {
     // Check the schema rules before any database lookups, so bad input gets one 400
     // listing every problem, and never reaches a query that would fail on it.
     await entry.validate();
-
+    
+    await checkWatchlistEntryCreator(entry, req.user);
     await requireWatchlistExists(entry.watchlistId);
     await rejectDuplicate(entry);
 
@@ -120,13 +121,18 @@ export async function updateEntry(req, res) {
 
     const entry = await WatchlistEntry.findById(id);
     
-    // Make sure to throw a 403 if user is trying to update an entry that they didn't create
-    await checkWatchlistEntryCreator(entry, req.user);
-
     if (!entry) {
         throw new HttpError(404, 'Watchlist entry not found', { id });
     }
+    
+    // Make sure to throw a 403 if user is trying to update an entry that they didn't create
+    await checkWatchlistEntryCreator(entry, req.user);
 
+    
+    if (entry.watchlistId !== changes.watchlistId) {
+        throw new HttpError(403, 'Entry cannot be moved between watchlists');
+    }
+    
     // Apply the changes, then check the whole entry against the schema rules,
     // e.g. a new totalEpisodes lower than the current episode is caught here.
     entry.set(changes);
