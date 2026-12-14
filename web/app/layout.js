@@ -7,6 +7,7 @@ import { NotificationProvider } from "./context/NotificationContext";
 import NotificationStatus from "./context/NotificationStatus";
 import { AuthProvider } from "@/components/AuthProvider";
 import AuthNav from "@/components/AuthNav";
+import DarkMode from "@/components/DarkMode";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -44,6 +45,7 @@ export default function RootLayout({ children }) {
             </nav>
             <nav className={styles.nav}>
               <AuthNav />
+              <DarkMode />
             </nav>
           </header>
           <main className={styles.main}>
