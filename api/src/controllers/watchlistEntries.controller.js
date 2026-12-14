@@ -127,9 +127,9 @@ export async function updateEntry(req, res) {
     
     // Make sure to throw a 403 if user is trying to update an entry that they didn't create
     await checkWatchlistEntryCreator(entry, req.user);
-
     
-    if (entry.watchlistId !== changes.watchlistId) {
+    // If user provided a new watchlist id on an entry do not let them change that
+    if (changes.watchlistId && entry.watchlistId !== changes.watchlistId) {
         throw new HttpError(403, 'Entry cannot be moved between watchlists');
     }
     
