@@ -13,15 +13,13 @@ export default function WatchlistEntryCard({data}) {
   const [deleteText, setDeleteText] = useState('Delete');
   const { showNotification } = useNotification();
 
-  async function handleDelete(clicks) {
-    if (clicks === 1) {
-      if (deleteText !== 'Double-click to confirm') {
-        setDeleteText('Double-click to confirm');
+  async function handleDelete() {
+    if (deleteText === 'Delete') {
+      setDeleteText('Double-click to confirm');
 
-        await new Promise(resolve => setTimeout(resolve, 2000));
-        setDeleteText('Delete');
-      }
-    } else if (clicks === 2) {
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      setDeleteText('Delete');
+    } else if (deleteText === 'Double-click to confirm') {
       // Relative URL: in the browser, /api/... goes through the Next.js rewrite to the Express API.
       const response = await fetch(`/api/watchlist-entries/${data._id}`, {
         method: 'DELETE'
@@ -56,7 +54,7 @@ export default function WatchlistEntryCard({data}) {
       <a href={`https://myanimelist.net/anime/${data.malId}`} className='button' target='_blank' rel='noreferrer'>View on MAL</a>
       <OwnerOnly ownerId={data.watchlistId?.userId}>
         <button className='blue-button' onClick={() => router.push(`/watchlist-entries/${data._id}/edit`)}>Edit</button>
-        <button className='delete' onClick={() => handleDelete(1)} onDoubleClick={() => handleDelete(2)}>{deleteText}</button>
+        <button className='delete' onClick={handleDelete}>{deleteText}</button>
       </OwnerOnly>
     </div>
   );

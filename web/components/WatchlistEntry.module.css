@@ -103,8 +103,5 @@
   .flexColumn {
     gap: 0.5em;
     
-    > button.blue-button[type='submit'] {
-      font-size: 3em;
-    }
   }
 }

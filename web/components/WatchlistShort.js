@@ -12,15 +12,14 @@ export default function WatchlistShort({data, entryCount = 0}) {
   const [deleteText, setDeleteText] = useState('Delete');
   const { showNotification } = useNotification();
   
-  async function handleDelete(clicks) {
-    if (clicks === 1) {
-      if (deleteText !== 'Double-click to confirm') {
-        setDeleteText('Double-click to confirm');
-        
-        await new Promise(resolve => setTimeout(resolve, 2000));
-        setDeleteText('Delete');
-      }
-    } else if (clicks === 2) {
+  async function handleDelete() {
+    if (deleteText === 'Delete') {
+      setDeleteText('Double-click to confirm');
+      
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      setDeleteText('Delete');
+      
+    } else if (deleteText === 'Double-click to confirm') {
       // Relative URL: in the browser, /api/... goes through the Next.js rewrite to the Express API.
       // The API also deletes the watchlist's entries.
       const response = await fetch(`/api/watchlists/${data._id}`, {
@@ -49,7 +48,7 @@ export default function WatchlistShort({data, entryCount = 0}) {
         <p style={{textAlign: 'center'}}>Click to view more/edit</p>
       </Link>
       <OwnerOnly ownerId={data.userId}>
-        <button className='delete' onClick={() => handleDelete(1)} onDoubleClick={() => handleDelete(2)}>{deleteText}</button>
+        <button className='delete' onClick={handleDelete}>{deleteText}</button>
       </OwnerOnly>
     </div>
   );
