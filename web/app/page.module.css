@@ -13,8 +13,8 @@ h1.title {
   display: flex;
   flex-direction: column;
   align-items: center;
-  
-  > h1 {
+
+  >h1 {
     font-size: 8em;
     color: var(--accent);
   }
@@ -26,6 +26,35 @@ h1.title {
   flex-direction: column;
   align-self: flex-start;
   align-items: flex-start;
-  
+
   max-width: 72em;
+}
+
+@media(width <=600px) {
+  
+  .intro {
+    margin: 0;
+    p {
+      font-size: 1em;
+    }
+  
+    h1 {
+      font-size: 2em;
+      margin-block-end: 0.1em;
+      font-weight: 800;
+    }
+  
+    h2 {
+      font-size: 1em;
+      font-weight: 700;
+      margin-block-end: 0.1em;
+    }
+  
+    h3 {
+      font-size: 2em;
+      font-weight: 600;
+    }
+    
+  }
+  
 }

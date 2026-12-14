@@ -87,3 +87,19 @@ h1.title {
   text-decoration: none;
   cursor: pointer;
 }
+
+
+@media(width <= 600px) {
+  h1.title {
+    font-size: 2em;
+  }
+  
+  .listControls {
+    gap: 0.5em;
+  }
+  
+  .controlField {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

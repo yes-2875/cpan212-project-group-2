@@ -32,3 +32,35 @@
   display: inline-flex;
   gap: 1em;
 }
+
+@media(width <= 600px) {
+  .searchResult {
+    flex-direction: column;
+  }
+  
+  .coverImage {
+    
+  }
+  
+  p.synopsis {
+    font-size: 1em;
+    text-overflow: ellipsis;
+    width: 100%;
+  }
+  
+  .textBlock {
+    flex-direction: column;
+    > h2 {
+      font-size: 2em;
+    }
+    
+    > p {
+      font-size: 1em;
+    }
+  }
+  
+  .buttons {
+    flex-wrap: wrap;
+    gap: 0.5em;
+  }
+}

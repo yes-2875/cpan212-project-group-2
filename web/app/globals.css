@@ -200,3 +200,14 @@ option {
   }
 }
 
+@media (width <= 500px) {
+  button, .button, input[type='submit'],
+  button.blue-button,
+  input[type='text'], textarea, input[type='number'], input[type='email'], input[type='password'], select {
+    font-size: 1em;
+  }
+  
+  input[type='number'] {
+    font-size: 0.5em;
+  }
+}
