@@ -1,0 +1,21 @@
+.toggle {
+  background: none;
+  border: none;
+  padding: 0.1em 0.2em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.toggle:hover,
+.toggle:active {
+  background: none;
+  font-weight: normal;
+}
+
+.toggle:hover {
+  color: var(--accent);
+}
+
+.symbol {
+  font-size: 0.9em;
+}
