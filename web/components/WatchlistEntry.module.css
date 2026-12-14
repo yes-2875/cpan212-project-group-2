@@ -71,3 +71,40 @@
 .option {
   margin-inline-end: 0;
 }
+
+@media(width < 800px) {
+  
+  .form {
+    flex-direction: column;
+    min-width: 15em;
+    max-width: 80vw;
+  }
+  
+  .image {
+    width:50%;
+  }
+  
+  .error {
+    font-size: 1.25em;
+  }
+  
+  .field {
+    gap: 0;
+    label {
+      font-size: 1.25em;
+      
+      input[type='number'] {
+        font-size: 1em;
+      }
+    }
+  }
+  
+  
+  .flexColumn {
+    gap: 0.5em;
+    
+    > button.blue-button[type='submit'] {
+      font-size: 3em;
+    }
+  }
+}
