@@ -1,5 +1,42 @@
 ![Logo](https://github.com/user-attachments/assets/f5c8c8fd-f112-4254-9e94-ff54b0f55284)
 
+### Live backend URL: https://cpan212-project-group-2-deployment.onrender.com
+### Live frontend URL: https://cpan212-project-group-2-web.vercel.app
+### M6 Presentation video link: 
+
+### Description
+Yumi is an app for anime fans who want a way to track the anime shows they have completed, dropped, put on hold, or are currently watching across various streaming platforms. Through the data provided by the Jikan-edge REST API, our app:
+- facilitates the creation and editing of anime watchlists,
+- solves the problem of forgetting which episode you were on,
+- helps users organize which anime they should watch next, and 
+- lets users search animes in a centralized hub.
+
+### Tech stack
+#### Frontend
+- Next.js
+- Next.js app router
+- React
+- JavaScript
+- CSS modules
+
+#### Backend
+- Node.js
+- JavaScript
+- REST API
+- Express.js
+- Express middleware
+
+#### Database
+- MongoDB Atlas
+- Mongoose
+
+### Test account
+- Email: demo@yumi.com
+- Password: TestDemo1234
+
+### Known problems
+- Users theme choice resets on refresh but not when navigating pages
+
 # CPAN 212 Group 2 Project Members:
 - Mirza (@yes-2875)
 - Zlata (@ZlataSkotnyk)
@@ -140,51 +177,4 @@ Gemini:
 
 ### M6
 Gemini:
-- Explained why search function wasn't working on frontend deployment
-
-## M6 Section
-### Yumi
-Yumi is an app for anime fans who want a way to track the anime shows they have completed, dropped, put on hold, or are currently watching across various streaming platforms. Through the data provided by the Jikan-edge REST API, our app:
-- facilitates the creation and editing of anime watchlists,
-- solves the problem of forgetting which episode you were on,
-- helps users organize which anime they should watch next, and 
-- lets users search animes in a centralized hub.
-
-#### Live backend URL: https://cpan212-week13-deployment.onrender.com/
-#### Live frontend URL: https://cpan212-project-group-2-web.vercel.app/
-
-### Members
-- Mirza (@yes-2875)
-- Zlata (@ZlataSkotnyk)
-- Keziah (@cheetochiyo)
-- James (@jamesdelpilar)
-
-### Tech stack
-
-#### Frontend
-- Next.js
-- Next.js app router
-- React
-- JavaScript
-- CSS modules
-
-#### Backend
-- Node.js
-- JavaScript
-- REST API
-- Express.js
-- Express middleware
-
-#### Database
-- MongoDB Atlas
-- Mongoose
-- NoSQL database
-
-### Test account
-- Email: demo@yumi.com
-- Password: TestDemo1234
-
-### Presentation video link
-
-### Known problems
-- Users theme choice resets on refresh but not when navigating pages
+- Explained why search function wasn't working on frontend deployment. 
