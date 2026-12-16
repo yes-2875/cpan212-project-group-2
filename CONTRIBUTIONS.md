@@ -146,6 +146,7 @@ Written in commits [8a92c0b](https://github.com/yes-2875/cpan212-project-group-2
 ### Zlata Skotnyk (@ZlataSkotnyk)
 **Completed items 8:**
 - 8: CONTRIBUTIONS.md 
+**Contributions were merged in PR #23**
 
 ### Mirza Baig (@yes-2875)
 **Completed contributions**
@@ -159,7 +160,7 @@ Written in commits [8a92c0b](https://github.com/yes-2875/cpan212-project-group-2
 **Completed items 6:**
 - 6: README.md (commits [ddb4618](https://github.com/yes-2875/cpan212-project-group-2/commit/ddb461883d06f63a131934034f4e3464fcd8da04), [62bcddb](https://github.com/yes-2875/cpan212-project-group-2/commit/62bcddbb61bfe91b37ba122bb07846b016f3b30d))
   
-**Contributions were merged in pull request #24**
+**Contributions were merged in pull requests #22 and #24**
 
 ### James Del Pilar (@jamesdelpilar)
 **Completed contributions**
