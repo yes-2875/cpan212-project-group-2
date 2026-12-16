@@ -2,7 +2,7 @@
 
 ### Live backend URL: https://cpan212-project-group-2-deployment.onrender.com
 ### Live frontend URL: https://cpan212-project-group-2-web.vercel.app
-### M6 Presentation video link: 
+### M6 Presentation video link: https://youtu.be/kZ8O8_bz6y4
 
 ### Description
 Yumi is an app for anime fans who want a way to track the anime shows they have completed, dropped, put on hold, or are currently watching across various streaming platforms. Through the data provided by the Jikan-edge REST API, our app:
