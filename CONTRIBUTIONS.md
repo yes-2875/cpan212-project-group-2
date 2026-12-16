@@ -145,23 +145,21 @@ Written in commits [8a92c0b](https://github.com/yes-2875/cpan212-project-group-2
 
 ### Zlata Skotnyk (@ZlataSkotnyk)
 **Completed items 8:**
-- 8: CONTRIBUTIONS.md (commit []())
-
-**Contributions were merged in pull request #__**
+- 8: CONTRIBUTIONS.md 
 
 ### Mirza Baig (@yes-2875)
 **Completed contributions**
 - API deployment preparation and fixes (commits [9c97c2b](https://github.com/yes-2875/cpan212-project-group-2/commit/9c97c2b3a137446c4afcb0d5078c4b63cdcc0315), [02ad56a](https://github.com/yes-2875/cpan212-project-group-2/commit/02ad56ac677a4e0c4701ffffd66b28ae626f8564), [decd371](https://github.com/yes-2875/cpan212-project-group-2/commit/decd3718ba8f1133eb039bd477a7c1b9fabccc33), [a00e5f4](https://github.com/yes-2875/cpan212-project-group-2/commit/a00e5f4a879e7856e75242c8f6b67b7d9d74ea41), [6a15ace](https://github.com/yes-2875/cpan212-project-group-2/commit/6a15ace998e07b236bd879cff39f7ef6b692c660), [763fbc4](https://github.com/yes-2875/cpan212-project-group-2/commit/763fbc46d8fe64ab36909f8eb3cc5960a0f7186b))
-- Frontend and search fixes (commits [/0fc1f87](https://github.com/yes-2875/cpan212-project-group-2/commit/0fc1f879fb935a5fdda2085ef38c030e00a95ed5), [b2d231a](https://github.com/yes-2875/cpan212-project-group-2/commit/b2d231a893c1527c601c738f9ba28c699423a2c0), [dc64c83](https://github.com/yes-2875/cpan212-project-group-2/commit/dc64c839d9121fe957a6abdb7476389e3d0c44e7))
+- Frontend and search fixes (commits [/0fc1f87](https://github.com/yes-2875/cpan212-project-group-2/commit/0fc1f879fb935a5fdda2085ef38c030e00a95ed5), [b2d231a](https://github.com/yes-2875/cpan212-project-group-2/commit/b2d231a893c1527c601c738f9ba28c699423a2c0), [dc64c83](https://github.com/yes-2875/cpan212-project-group-2/commit/dc64c839d9121fe957a6abdb7476389e3d0c44e7), [2b56292](https://github.com/yes-2875/cpan212-project-group-2/commit/2b56292008c3d35065ae3ebdba4a59da24ff2f6d))
 - Mobile responsiveness (commits [458c430](https://github.com/yes-2875/cpan212-project-group-2/commit/458c430ff6bbca7db04794f1209f8688b5de22cb), [902d978](https://github.com/yes-2875/cpan212-project-group-2/commit/902d978e735e57394634f5447f3e14f7e0d5104c), [92f3183](https://github.com/yes-2875/cpan212-project-group-2/commit/92f3183a18d8e2780cebe692cb47e479b8be8539), [1ce80ec](https://github.com/yes-2875/cpan212-project-group-2/commit/1ce80ec4bf5f5af4a0c30be0852cbc6a0be965ac))
 - API validation and error handling (commits [271524b](https://github.com/yes-2875/cpan212-project-group-2/commit/271524bf57ab781b9f7bd5a8eafaac6784a8d1d4), [95160df](https://github.com/yes-2875/cpan212-project-group-2/commit/95160df499a614275114125b58472a98a1f59908))
-- REAME.md fixing (commit [81dfe58](https://github.com/yes-2875/cpan212-project-group-2/commit/81dfe58db12496af5721e483b7f3eeb16ad52830))
+- REAME.md fixing (commits [81dfe58](https://github.com/yes-2875/cpan212-project-group-2/commit/81dfe58db12496af5721e483b7f3eeb16ad52830), [60e75f2](https://github.com/yes-2875/cpan212-project-group-2/commit/60e75f23be9a9b239366ac2eaabddad95397ce83), [3a09fbc](https://github.com/yes-2875/cpan212-project-group-2/commit/3a09fbca1d74e7a051fa2a167cae5d991ce30e49))
 
 ### Keziah Corpuz (@cheetochiyo)
 **Completed items 6:**
-- 6: README.md (commits [ddb4618](https://github.com/yes-2875/cpan212-project-group-2/commit/ddb461883d06f63a131934034f4e3464fcd8da04))
+- 6: README.md (commits [ddb4618](https://github.com/yes-2875/cpan212-project-group-2/commit/ddb461883d06f63a131934034f4e3464fcd8da04), [62bcddb](https://github.com/yes-2875/cpan212-project-group-2/commit/62bcddbb61bfe91b37ba122bb07846b016f3b30d))
   
-**Contributions were merged in pull request #22**
+**Contributions were merged in pull request #24**
 
 ### James Del Pilar (@jamesdelpilar)
 **Completed contributions**
