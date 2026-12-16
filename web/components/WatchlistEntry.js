@@ -73,10 +73,11 @@ export default function WatchlistEntry({ data, mode }) {
         setSubmitting(false);
         return;
       }
-
+      
       showNotification(editing ? 'Watchlist entry successfully edited.' : 'Successfully added item to watchlist.');
       // result.watchlistId is populated (an object), so read the id from it.
       router.push('/watchlists/' + watchlistIdOf(result));
+      setSubmitting(false);
 
     } catch (err) {
       setMessage('Could not reach the REST API. Check that it is running. ' + err.message);
