@@ -11,16 +11,21 @@ Yumi is an app for anime fans who want a way to track the anime shows they have 
 - helps users organize which anime they should watch next, and 
 - lets users search animes in a centralized hub.
 
-![Homepage](<Screenshot 2026-12-15 at 7.22.07 pm.png>)
+## Screenshots
+### Homepage
+![Homepage](docs/readme/homepage.png)
 
-![Watchlists page](<Screenshot 2026-12-15 at 7.22.14 pm.png>)
+### Watchlists page
+![Watchlists page](docs/readme/watchlists.png)
 
-![Search anime page](<Screenshot 2026-12-15 at 7.22.30 pm.png>)
+### External API page
+![Search anime page](docs/readme/search.png)
 
-![New watchlist page](<Screenshot 2026-12-15 at 7.23.10 pm.png>)
+### New watchlist page
+![New watchlist page](docs/readme/new-watchlist.png)
 
 ### Beyond the checklist
-James built a light/dark theme toggle feature.
+Light/dark mode toggle feature built by James (@jamesdelpilar).
 
 ### Tech stack
 #### Frontend
